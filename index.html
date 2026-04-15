@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="image/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical kontroll Egypt – Health Insurance Mediation for Travelers</title>
+  <meta name="description" content="Transparent, fair health insurance mediation for tourists visiting Egypt. Protecting travelers and insurers from billing fraud." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       CSS VARIABLES & RESET
+    ========================================= */
+    :root {
+      --navy:      #0A2540;
+      --navy-mid:  #0E3260;
+      --blue:      #1A6FD4;
+      --blue-light:#3B8FEF;
+      --teal:      #00B4A6;
+      --teal-light:#00D4C3;
+      --sand:      #F7EFE0;
+      --gray-50:   #F8FAFC;
+      --gray-100:  #F1F5F9;
+      --gray-200:  #E2E8F0;
+      --gray-400:  #94A3B8;
+      --gray-600:  #475569;
+      --gray-800:  #1E293B;
+      --white:     #FFFFFF;
+      --radius:    12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(10,37,64,.08);
+      --shadow-md: 0 8px 32px rgba(10,37,64,.12);
+      --shadow-lg: 0 20px 60px rgba(10,37,64,.16);
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+    ul { list-style: none; }
+
+    /* =========================================
+       TYPOGRAPHY
+    ========================================= */
+    h1, h2, h3, h4 {
+      font-family: 'Sora', sans-serif;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .display-xl { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 800; }
+    .display-lg { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+    .display-md { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; }
+    .body-lg    { font-size: 1.125rem; line-height: 1.75; }
+    .body-sm    { font-size: 0.875rem; }
+
+    /* =========================================
+       LAYOUT UTILITIES
+    ========================================= */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-sm {
+      padding: 64px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .text-center { text-align: center; }
+
+    /* =========================================
+       BADGES & TAGS
+    ========================================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(26,111,212,.1);
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .badge.teal {
+      background: rgba(0,180,166,.1);
+      color: var(--teal);
+    }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(26,111,212,.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,111,212,.45);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(0,180,166,.35);
+    }
+
+    .btn-teal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,180,166,.45);
+    }
+
+    .btn-lg {
+      padding: 18px 36px;
+      font-size: 1.05rem;
+      border-radius: 14px;
+    }
+
+    /* =========================================
+       SECTION HEADERS
+    ========================================= */
+    .section-header {
+      margin-bottom: 60px;
+    }
+
+    .section-header p {
+      color: var(--gray-600);
+      max-width: 580px;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-header.center p {
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(10,37,64,.08), var(--shadow-sm);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--white);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-logo img {
+      display: block;
+      max-height: 42px;
+      width: auto;
+    }
+
+    #navbar.scrolled .nav-logo {
+      color: var(--navy);
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled .nav-links a {
+      color: var(--gray-600);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    #navbar.scrolled .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Language Toggle */
+    .lang-toggle {
+      display: flex;
+      background: rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled .lang-toggle {
+      background: var(--gray-100);
+    }
+
+    .lang-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled .lang-btn {
+      color: var(--gray-600);
+    }
+
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    #navbar.scrolled .lang-btn.active {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: var(--white);
+      color: var(--navy);
+      border-radius: var(--radius);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled .nav-cta {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+      display: block;
+    }
+
+    #navbar.scrolled .hamburger span {
+      background: var(--navy);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-weight: 500;
+      color: var(--gray-800);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================= */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #0B3B70 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+
+    .hc1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -100px;
+      background: radial-gradient(circle, rgba(26,111,212,.25) 0%, transparent 70%);
+    }
+
+    .hc2 {
+      width: 400px; height: 400px;
+      bottom: -100px; left: -80px;
+      background: radial-gradient(circle, rgba(0,180,166,.2) 0%, transparent 70%);
+    }
+
+    .hc3 {
+      width: 300px; height: 300px;
+      top: 30%; right: 20%;
+      background: radial-gradient(circle, rgba(59,143,239,.15) 0%, transparent 70%);
+    }
+
+    /* Grid overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 120px 0 80px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.9);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-label .dot {
+      width: 6px; height: 6px;
+      background: var(--teal-light);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .6; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      color: var(--white);
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .hero-title .accent {
+      background: linear-gradient(135deg, var(--teal-light), var(--blue-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,.72);
+      font-size: 1.15rem;
+      max-width: 560px;
+      margin-bottom: 44px;
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,.55);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,.15);
+    }
+
+    /* Hero floating card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 28px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: var(--teal-light);
+      font-weight: 600;
+    }
+
+    .card-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--teal-light);
+      border-radius: 50%;
+    }
+
+    .claim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .claim-row:last-child { border-bottom: none; }
+
+    .claim-label { font-size: 0.82rem; color: rgba(255,255,255,.55); }
+    .claim-value { font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--white); }
+    .claim-value.ok { color: var(--teal-light); }
+    .claim-value.warn { color: #FDB944; }
+
+    .progress-bar {
+      margin-top: 20px;
+    }
+
+    .progress-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .progress-label span { font-size: 0.78rem; color: rgba(255,255,255,.55); }
+    .progress-label strong { font-family: 'Sora', sans-serif; font-size: 0.82rem; color: var(--teal-light); }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(255,255,255,.1);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 78%;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      border-radius: 100px;
+    }
+
+    .floating-badges {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fb-left {
+      left: -70px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .fb-right {
+      right: -70px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .float-badge {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    .float-badge .icon { font-size: 1rem; }
+    .float-badge.delay { animation-delay: 1.5s; }
+
+    /* =========================================
+       HOW IT WORKS
+    ========================================= */
+    #how-it-works {
+      background: var(--gray-50);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      z-index: 0;
+    }
+
+    .step-item {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .step-num::after {
+      content: attr(data-num);
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 22px; height: 22px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-num.blue { background: rgba(26,111,212,.12); }
+    .step-num.teal { background: rgba(0,180,166,.12); }
+    .step-num.gold { background: rgba(253,185,68,.12); }
+    .step-num.green { background: rgba(34,197,94,.12); }
+
+    .step-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    .step-item p {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       PROBLEM & SOLUTION
+    ========================================= */
+    #problem {
+      background: var(--white);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .problem-card {
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card.red {
+      background: linear-gradient(135deg, #FFF5F5 0%, #FEF2F2 100%);
+      border: 1px solid #FECACA;
+    }
+
+    .problem-card.green {
+      background: linear-gradient(135deg, #F0FDF9 0%, #ECFDF5 100%);
+      border: 1px solid #A7F3D0;
+    }
+
+    .problem-card-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .problem-card.red .problem-card-icon {
+      background: #FEE2E2;
+    }
+
+    .problem-card.green .problem-card-icon {
+      background: #D1FAE5;
+    }
+
+    .problem-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: var(--navy);
+    }
+
+    .issue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .issue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .issue-item .icon {
+      font-size: 1rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .middle-bridge {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--teal) 100%);
+      border-radius: var(--radius-lg);
+      color: var(--white);
+    }
+
+    .middle-bridge h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .middle-bridge p {
+      font-size: 0.875rem;
+      opacity: .8;
+    }
+
+    /* =========================================
+       BENEFITS
+    ========================================= */
+    #benefits {
+      background: var(--gray-50);
+    }
+
+    .benefits-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--white);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      width: fit-content;
+      margin-bottom: 48px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--gray-600);
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(26,111,212,.3);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .benefit-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: var(--transition);
+    }
+
+    .benefit-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    .benefit-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      background: rgba(26,111,212,.08);
+    }
+
+    .benefit-icon.teal { background: rgba(0,180,166,.08); }
+
+    .benefit-text h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .benefit-text p {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+    }
+
+    .benefit-cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .benefit-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-visual::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(0,180,166,.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .benefit-visual h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .benefit-visual p {
+      font-size: 0.875rem;
+      opacity: .7;
+      margin-bottom: 28px;
+    }
+
+    .benefit-stat-row {
+      display: flex;
+      gap: 24px;
+    }
+
+    .benefit-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .benefit-stat .num {
+      font-family: 'Sora', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal-light);
+    }
+
+    .benefit-stat .lbl {
+      font-size: 0.75rem;
+      opacity: .6;
+    }
+
+    /* =========================================
+       TRUST & SECURITY
+    ========================================= */
+    #trust {
+      background: var(--white);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 0;
+    }
+
+    .trust-card {
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      transition: var(--transition);
+      background: var(--gray-50);
+    }
+
+    .trust-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .trust-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(26,111,212,.25);
+    }
+
+    .trust-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    .trust-card p {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+    }
+
+    .trust-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      padding: 36px;
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+    }
+
+    .trust-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-badge-item .ico { font-size: 1.1rem; }
+
+    /* =========================================
+       ABOUT
+    ========================================= */
+    #about {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,180,166,.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-left h2 {
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .about-left p {
+      color: rgba(255,255,255,.72);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .value-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .value-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .value-text { font-size: 0.9rem; font-weight: 500; }
+
+    /* =========================================
+       CONTACT
+    ========================================= */
+    #contact {
+      background: var(--gray-50);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--gray-600);
+      margin-bottom: 40px;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(26,111,212,.08);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .contact-item-text span {
+      font-size: 0.925rem;
+      color: var(--gray-800);
+      font-weight: 500;
+    }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      letter-spacing: 0.02em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--gray-400);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,111,212,.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(26,111,212,.3);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,111,212,.4);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      margin-top: 14px;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.6);
+      padding: 60px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .nav-logo {
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--teal-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p { font-size: 0.82rem; }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,.4);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--teal-light); }
+
+    /* =========================================
+       FADE-IN ANIMATIONS
+    ========================================= */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in.delay-1 { transition-delay: .1s; }
+    .fade-in.delay-2 { transition-delay: .2s; }
+    .fade-in.delay-3 { transition-delay: .3s; }
+    .fade-in.delay-4 { transition-delay: .4s; }
+
+    /* =========================================
+       FORM SUCCESS
+    ========================================= */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .form-success.show { display: block; }
+    .form-success h3 { color: var(--teal); margin-bottom: 12px; }
+    .form-success p { color: var(--gray-600); font-size: 0.9rem; }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1100px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .steps-grid::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .problem-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-visual { display: none; }
+      .fb-left, .fb-right { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 24px; }
+      .stat-divider { display: none; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .trust-badges { gap: 12px; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      .nav-logo img { max-height: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 12px; }
+      .contact-form { padding: 20px; }
+      .hero-card { display: none; }
+      .nav-logo img { max-height: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================== NAVBAR =================== -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <img src="image/Medicalkontroll1.png" alt="Medical Kontroll logo" />
+           <img src="image/Medicalkontroll2.png" alt="Medical Kontroll logo" />
+
+        </a>
+        <ul class="nav-links">
+          <li><a href="#how-it-works" data-en="How It Works" data-de="Wie es funktioniert">How It Works</a></li>
+          <li><a href="#benefits" data-en="Benefits" data-de="Vorteile">Benefits</a></li>
+          <li><a href="#trust" data-en="Trust & Safety" data-de="Vertrauen & Sicherheit">Trust & Safety</a></li>
+          <li><a href="#about" data-en="About" data-de="Über uns">About</a></li>
+          <li><a href="#contact" data-en="Contact" data-de="Kontakt">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <button class="lang-btn" onclick="setLang('de')">DE</button>
+          </div>
+          <a href="#contact" class="nav-cta" data-en="Get Protected" data-de="Jetzt schützen lassen">Get Protected </a>
+          <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how-it-works" onclick="toggleMenu()" data-en="How It Works" data-de="Wie es funktioniert">How It Works</a>
+    <a href="#benefits" onclick="toggleMenu()" data-en="Benefits" data-de="Vorteile">Benefits</a>
+    <a href="#trust" onclick="toggleMenu()" data-en="Trust & Safety" data-de="Vertrauen & Sicherheit">Trust & Safety</a>
+    <a href="#about" onclick="toggleMenu()" data-en="About" data-de="Über uns">About</a>
+    <a href="#contact" onclick="toggleMenu()" data-en="Contact" data-de="Kontakt">Contact</a>
+    <div class="lang-toggle" style="width:fit-content;">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+  </div>
+
+  <!-- =================== HERO =================== -->
+  <section id="hero">
+    <div class="hero-bg-shapes">
+      <div class="hero-circle hc1"></div>
+      <div class="hero-circle hc2"></div>
+      <div class="hero-circle hc3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="grid-2">
+          <div>
+            <div class="hero-label">
+              <span class="dot"></span>
+              <span data-en="Health Insurance Mediation for Travelers" data-de="Krankenversicherungs-Mediation für Reisende">Health Insurance Mediation for Travelers</span>
+            </div>
+            <h1 class="display-xl hero-title">
+              <span data-en="Your Health Claims." data-de="Ihre Krankenkosten.">Your Health Claims.</span><br/>
+              <span class="accent" data-en="Fair. Verified." data-de="Fair. Geprüft.">Fair. Verified.</span><br/>
+              <span data-en="Protected." data-de="Geschützt.">Protected.</span>
+            </h1>
+            <p class="hero-sub" data-en="Medical Kontroll is the trusted intermediary between tourists, Egyptian hospitals, and your private health insurer — ensuring every invoice is fair, every claim is legitimate, and every reimbursement is fast." data-de="Medical Kontroll ist der vertrauenswürdige Vermittler zwischen Touristen, ägyptischen Krankenhäusern und Ihrer privaten Krankenversicherung – für faire Rechnungen, legitime Ansprüche und schnelle Erstattungen.">
+              Medical Kontroll is the trusted intermediary between tourists, Egyptian hospitals, and your private health insurer — ensuring every invoice is fair, every claim is legitimate, and every reimbursement is fast.
+            </p>
+            <div class="hero-ctas">
+              <a href="#contact" class="btn btn-primary btn-lg" data-en="🛡️ Get Protected Now" data-de="🛡️ Jetzt schützen lassen">🛡️ Get Protected Now</a>
+              <a href="#how-it-works" class="btn btn-outline btn-lg" data-en="How it works" data-de="Wie es funktioniert">How it works</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-num">98%</span>
+                <span class="stat-label" data-en="Claim Accuracy" data-de="Anspruchsgenauigkeit">Claim Accuracy</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">72h</span>
+                <span class="stat-label" data-en="Avg. Verification" data-de="Ø Prüfungsdauer">Avg. Verification</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">40%</span>
+                <span class="stat-label" data-en="Fraud Reduction" data-de="Betrugssenkung">Fraud Reduction</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">🇩🇪🇦🇹🇨🇭</span>
+                <span class="stat-label" data-en="DACH Region Focus" data-de="DACH-Region Fokus">DACH Region Focus</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Card -->
+          <div class="hero-visual" style="position:relative;">
+            <div style="position:relative; max-width: 380px; margin: 0 auto;">
+              <div class="hero-card">
+                <div class="card-header">
+                  <span class="card-title" data-en="Claim Verification" data-de="Anspruchsprüfung">Claim Verification</span>
+                  <span class="card-status" data-en="Live Review" data-de="Live-Prüfung">Live Review</span>
+                </div>
+                <div class="claim-row">
+                  <span class="claim-label" data-en="Patient" data-de="Patient">Patient</span>
+                  <span class="claim-value">M. Schneider</span>
+                </div>
+                <div class="claim-row">
+                  <span class="claim-label" data-en="Hospital Invoice" data-de="Krankenhausrechnung">Hospital Invoice</span>
+                  <span class="claim-value warn">€ 3,240</span>
+                </div>
+                <div class="claim-row">
+                  <span class="claim-label" data-en="Verified Amount" data-de="Geprüfter Betrag">Verified Amount</span>
+                  <span class="claim-value ok">€ 2,100</span>
+                </div>
+                <div class="claim-row">
+                  <span class="claim-label" data-en="Ovcharge Detected" data-de="Überhöhung erkannt">Overcharge Detected</span>
+                  <span class="claim-value warn">€ 1,140</span>
+                </div>
+                <div class="claim-row">
+                  <span class="claim-label" data-en="Status" data-de="Status">Status</span>
+                  <span class="claim-value ok" data-en="✅ Approved" data-de="✅ Genehmigt">✅ Approved</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-label">
+                    <span data-en="Reimbursement Progress" data-de="Erstattungsfortschritt">Reimbursement Progress</span>
+                    <strong>78%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill"></div></div>
+                </div>
+              </div>
+
+              <!-- Floating badges -->
+              <div style="position:absolute; top: -20px; right: -60px; display:flex; flex-direction:column; gap:12px;">
+                <div class="float-badge">
+                  <span class="icon">🔒</span>
+                  <span data-en="Secure & Encrypted" data-de="Sicher verschlüsselt">Secure & Encrypted</span>
+                </div>
+              </div>
+              <div style="position:absolute; bottom: 20px; left: -65px;">
+                <div class="float-badge delay">
+                  <span class="icon">✅</span>
+                  <span data-en="Fraud Detected" data-de="Betrug erkannt">Fraud Detected</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== HOW IT WORKS =================== -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-header center fade-in">
+        <div class="badge" data-en="The Process" data-de="Der Prozess">The Process</div>
+        <h2 class="display-lg" data-en="How Medical Kontroll Works" data-de="Wie Medical Kontroll funktioniert">How Medical Kontroll Works</h2>
+        <p class="body-lg" style="margin-top:16px;" data-en="A simple 4-step flow that protects everyone involved — from the moment you visit a hospital in Egypt to when your insurer reimburses you back home." data-de="Ein einfacher 4-Schritt-Prozess, der alle Beteiligten schützt – von Ihrem Krankenhausbesuch in Ägypten bis zur Erstattung durch Ihre Versicherung.">
+          A simple 4-step flow that protects everyone involved — from the moment you visit a hospital in Egypt to when your insurer reimburses you back home.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item fade-in delay-1">
+          <div class="step-num blue" data-num="1">🏥</div>
+          <h3 data-en="Tourist Seeks Treatment" data-de="Tourist erhält Behandlung">Tourist Seeks Treatment</h3>
+          <p data-en="A European traveler visits an Egyptian hospital for medical care and registers their insurance details with Medical Kontroll." data-de="Ein europäischer Reisender besucht ein ägyptisches Krankenhaus und registriert seine Versicherungsdaten bei Medical Kontroll.">
+            A European traveler visits an Egyptian hospital for medical care and registers their insurance details with Medical Kontroll.
+          </p>
+        </div>
+        <div class="step-item fade-in delay-2">
+          <div class="step-num gold" data-num="2">📋</div>
+          <h3 data-en="Invoice Submitted" data-de="Rechnung eingereicht">Invoice Submitted</h3>
+          <p data-en="The hospital submits the medical invoice directly to Medical Kontroll for review — no direct contact with the insurance company." data-de="Das Krankenhaus reicht die Rechnung direkt bei Medical Kontroll zur Prüfung ein – ohne direkten Kontakt zur Versicherung.">
+            The hospital submits the medical invoice directly to Medical Kontroll for review — no direct contact with the insurance company.
+          </p>
+        </div>
+        <div class="step-item fade-in delay-3">
+          <div class="step-num teal" data-num="3">🔍</div>
+          <h3 data-en="Verification & Audit" data-de="Prüfung & Revision">Verification & Audit</h3>
+          <p data-en="Our medical billing experts audit every line item against Egyptian market rates and treatment records to detect overcharges or manipulation." data-de="Unsere Abrechnungsexperten prüfen jeden Posten anhand von Marktsätzen und Behandlungsunterlagen auf Überhöhungen oder Manipulation.">
+            Our medical billing experts audit every line item against Egyptian market rates and treatment records to detect overcharges or manipulation.
+          </p>
+        </div>
+        <div class="step-item fade-in delay-4">
+          <div class="step-num green" data-num="4">✅</div>
+          <h3 data-en="Insurer Reimburses" data-de="Versicherung erstattet">Insurer Reimburses</h3>
+          <p data-en="A verified, stamped report is forwarded to the European insurer. Fair reimbursement is processed — fast and without dispute." data-de="Ein geprüfter, gestempelter Bericht wird an die europäische Versicherung weitergeleitet. Faire Erstattung – schnell und ohne Streit.">
+            A verified, stamped report is forwarded to the European insurer. Fair reimbursement is processed — fast and without dispute.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PROBLEM & SOLUTION =================== -->
+  <section id="problem" class="section">
+    <div class="container">
+      <div class="section-header center fade-in">
+        <div class="badge" data-en="The Problem We Solve" data-de="Das Problem, das wir lösen">The Problem We Solve</div>
+        <h2 class="display-lg" data-en="Billing Fraud Costs Everyone" data-de="Abrechnungsbetrug schadet allen">Billing Fraud Costs Everyone</h2>
+        <p class="body-lg" style="margin-top:16px;" data-en="Without a neutral mediator, both sides of the transaction are exposed to risk and exploitation. Medical Kontroll eliminates this." data-de="Ohne neutralen Vermittler sind beide Seiten Risiken und Missbrauch ausgesetzt. Medical Kontroll beseitigt das.">
+          Without a neutral mediator, both sides of the transaction are exposed to risk and exploitation. Medical Kontroll eliminates this.
+        </p>
+      </div>
+
+      <div class="problem-grid fade-in">
+        <div class="problem-card red">
+          <div class="problem-card-icon">⚠️</div>
+          <h3 data-en="Current Problems Without Medical Kontroll" data-de="Aktuelle Probleme ohne Medical Kontroll">Current Problems Without Medical Kontroll</h3>
+          <div class="issue-list">
+            <div class="issue-item"><span class="icon">❌</span><span data-en="Hospitals inflate prices for foreign tourists, knowing insurance will pay." data-de="Krankenhäuser überhöhen Preise für ausländische Touristen, da die Versicherung zahlt.">Hospitals inflate prices for foreign tourists, knowing insurance will pay.</span></div>
+            <div class="issue-item"><span class="icon">❌</span><span data-en="Tourists sometimes alter invoices before submitting to their insurer." data-de="Touristen fälschen manchmal Rechnungen vor der Einreichung bei ihrer Versicherung.">Tourists sometimes alter invoices before submitting to their insurer.</span></div>
+            <div class="issue-item"><span class="icon">❌</span><span data-en="Insurers have no way to verify Egyptian medical billing standards." data-de="Versicherungen können ägyptische Abrechnungsstandards nicht überprüfen.">Insurers have no way to verify Egyptian medical billing standards.</span></div>
+            <div class="issue-item"><span class="icon">❌</span><span data-en="Disputes are expensive, slow, and often unresolved internationally." data-de="Streitigkeiten sind teuer, langsam und international oft ungelöst.">Disputes are expensive, slow, and often unresolved internationally.</span></div>
+            <div class="issue-item"><span class="icon">❌</span><span data-en="Language and regulatory barriers make cross-border claims chaotic." data-de="Sprach- und Regulierungsbarrieren machen grenzüberschreitende Ansprüche chaotisch.">Language and regulatory barriers make cross-border claims chaotic.</span></div>
+          </div>
+        </div>
+
+        <div class="problem-card green">
+          <div class="problem-card-icon">✅</div>
+          <h3 data-en="The Medical Kontroll Solution" data-de="Die Medical Kontroll-Lösung">The Medical Kontroll Solution</h3>
+          <div class="issue-list">
+            <div class="issue-item"><span class="icon">✅</span><span data-en="All invoices are audited against verified Egyptian healthcare pricing benchmarks." data-de="Alle Rechnungen werden gegen verifizierte ägyptische Gesundheitspreisbenchmarks geprüft.">All invoices are audited against verified Egyptian healthcare pricing benchmarks.</span></div>
+            <div class="issue-item"><span class="icon">✅</span><span data-en="Direct hospital-to-Medical Kontroll submission prevents tourist invoice manipulation." data-de="Direkte Krankenhauseinreichung verhindert Manipulation durch Touristen.">Direct hospital-to-Medical Kontroll submission prevents tourist invoice manipulation.</span></div>
+            <div class="issue-item"><span class="icon">✅</span><span data-en="Insurers receive certified, bilingual reports with our audit stamp." data-de="Versicherungen erhalten zertifizierte, zweisprachige Berichte mit unserem Prüfsiegel.">Insurers receive certified, bilingual reports with our audit stamp.</span></div>
+            <div class="issue-item"><span class="icon">✅</span><span data-en="Disputes are resolved locally with Egyptian regulatory knowledge." data-de="Streitigkeiten werden lokal mit ägyptischem Regulierungswissen gelöst.">Disputes are resolved locally with Egyptian regulatory knowledge.</span></div>
+            <div class="issue-item"><span class="icon">✅</span><span data-en="Full Arabic-German-English documentation bridge for seamless processing." data-de="Vollständige Arabisch-Deutsch-Englisch-Dokumentationsbrücke für reibungslose Abwicklung.">Full Arabic-German-English documentation bridge for seamless processing.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="middle-bridge fade-in" style="margin-top: 32px;">
+        <h3 data-en="🌉 Medical Kontroll stands between hospitals and insurers — so nobody gets cheated" data-de="🌉 Medical Kontroll steht zwischen Krankenhäusern und Versicherungen – damit niemand betrogen wird">🌉 Medical Kontroll stands between hospitals and insurers — so nobody gets cheated</h3>
+        <p data-en="We are the neutral, trusted, certified layer that makes international healthcare fair for everyone." data-de="Wir sind die neutrale, vertrauenswürdige, zertifizierte Schicht, die internationale Gesundheitsversorgung für alle fair macht.">
+          We are the neutral, trusted, certified layer that makes international healthcare fair for everyone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== BENEFITS =================== -->
+  <section id="benefits" class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="badge" data-en="Why Medical Kontroll" data-de="Warum Medical Kontroll">Why Medical Kontroll</div>
+        <h2 class="display-lg" data-en="Benefits for Every Party" data-de="Vorteile für alle Beteiligten">Benefits for Every Party</h2>
+        <p class="body-lg" style="margin-top:16px;" data-en="Whether you're a traveler, a hospital, or an insurance company — Medical Kontroll creates value and protection for all." data-de="Ob Reisender, Krankenhaus oder Versicherungsunternehmen – Medical Kontroll schafft Mehrwert und Schutz für alle.">
+          Whether you're a traveler, a hospital, or an insurance company — Medical Kontroll creates value and protection for all.
+        </p>
+        <div class="benefits-tabs" style="margin-top: 32px;">
+          <button class="tab-btn active" onclick="switchTab('tourists')" data-en="For Tourists" data-de="Für Touristen">For Tourists</button>
+          <button class="tab-btn" onclick="switchTab('insurers')" data-en="For Insurers" data-de="Für Versicherungen">For Insurers</button>
+          <button class="tab-btn" onclick="switchTab('hospitals')" data-en="For Hospitals" data-de="Für Krankenhäuser">For Hospitals</button>
+        </div>
+      </div>
+
+      <!-- Tourists Tab -->
+      <div class="tab-content active" id="tab-tourists">
+        <div class="benefits-grid fade-in">
+          <div class="benefit-cards-col">
+            <div class="benefit-card">
+              <div class="benefit-icon">🛡️</div>
+              <div class="benefit-text">
+                <h4 data-en="Protection from Overcharging" data-de="Schutz vor Überteuerung">Protection from Overcharging</h4>
+                <p data-en="Hospitals cannot inflate prices when Medical Kontroll is verifying. You only pay what's fair and medically justified." data-de="Krankenhäuser können die Preise nicht erhöhen, wenn Medical Kontroll prüft. Sie zahlen nur, was fair und medizinisch gerechtfertigt ist.">
+                  Hospitals cannot inflate prices when Medical Kontroll is verifying. You only pay what's fair and medically justified.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">⚡</div>
+              <div class="benefit-text">
+                <h4 data-en="Faster Reimbursements" data-de="Schnellere Erstattungen">Faster Reimbursements</h4>
+                <p data-en="Our certified reports are accepted directly by European insurers, cutting reimbursement time from months to days." data-de="Unsere zertifizierten Berichte werden direkt von europäischen Versicherern anerkannt – Erstattungszeit sinkt von Monaten auf Tage.">
+                  Our certified reports are accepted directly by European insurers, cutting reimbursement time from months to days.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">🌐</div>
+              <div class="benefit-text">
+                <h4 data-en="Multilingual Support" data-de="Mehrsprachiger Support">Multilingual Support</h4>
+                <p data-en="We handle all communication in Arabic, German, and English — no language barriers between you and your care." data-de="Wir kommunizieren auf Arabisch, Deutsch und Englisch – keine Sprachbarrieren zwischen Ihnen und Ihrer Versorgung.">
+                  We handle all communication in Arabic, German, and English — no language barriers between you and your care.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">📱</div>
+              <div class="benefit-text">
+                <h4 data-en="Easy Digital Process" data-de="Einfacher digitaler Prozess">Easy Digital Process</h4>
+                <p data-en="Register once, then let us handle everything. Track your claim status in real-time from anywhere in the world." data-de="Einmal registrieren – wir erledigen den Rest. Verfolgen Sie den Status Ihres Anspruchs jederzeit weltweit.">
+                  Register once, then let us handle everything. Track your claim status in real-time from anywhere in the world.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="benefit-visual">
+            <h3 data-en="Travel Egypt with Complete Peace of Mind" data-de="Reisen Sie mit voller Sicherheit nach Ägypten">Travel Egypt with Complete Peace of Mind</h3>
+            <p data-en="With Medical Kontroll, you're never alone when it comes to healthcare abroad. Our local experts are always in your corner." data-de="Mit Medical Kontroll sind Sie im Ausland bei der Gesundheitsversorgung nie allein. Unsere lokalen Experten stehen immer an Ihrer Seite.">
+              With Medical Kontroll, you're never alone when it comes to healthcare abroad. Our local experts are always in your corner.
+            </p>
+            <div class="benefit-stat-row">
+              <div class="benefit-stat">
+                <span class="num">€ 800+</span>
+                <span class="lbl" data-en="Avg. Savings per Tourist" data-de="Ø Ersparnis pro Tourist">Avg. Savings per Tourist</span>
+              </div>
+              <div class="benefit-stat">
+                <span class="num">3 days</span>
+                <span class="lbl" data-en="Avg. Claim Processing" data-de="Ø Anspruchsbearbeitung">Avg. Claim Processing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insurers Tab -->
+      <div class="tab-content" id="tab-insurers">
+        <div class="benefits-grid fade-in">
+          <div class="benefit-cards-col">
+            <div class="benefit-card">
+              <div class="benefit-icon teal">📊</div>
+              <div class="benefit-text">
+                <h4 data-en="Verified Claims Only" data-de="Nur geprüfte Ansprüche">Verified Claims Only</h4>
+                <p data-en="Every invoice submitted to you is pre-audited and certified by Medical Kontroll. Zero guesswork on Egyptian billing." data-de="Jede bei Ihnen eingereichte Rechnung wurde von Medical Kontroll vorab geprüft und zertifiziert.">
+                  Every invoice submitted to you is pre-audited and certified by Medical Kontroll. Zero guesswork on Egyptian billing.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon teal">🔒</div>
+              <div class="benefit-text">
+                <h4 data-en="Fraud Prevention" data-de="Betrugsprävention">Fraud Prevention</h4>
+                <p data-en="Our dual-check system prevents both hospital overcharging and tourist invoice manipulation before it reaches your desk." data-de="Unser duales Prüfsystem verhindert sowohl Krankenhausüberhöhungen als auch Touristenbetrug, bevor er Ihnen vorgelegt wird.">
+                  Our dual-check system prevents both hospital overcharging and tourist invoice manipulation before it reaches your desk.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon teal">💰</div>
+              <div class="benefit-text">
+                <h4 data-en="Significant Cost Reduction" data-de="Erhebliche Kostensenkung">Significant Cost Reduction</h4>
+                <p data-en="Partner insurance companies report up to 40% reduction in Egypt-related claim costs after onboarding with Medical Kontroll." data-de="Partnerversicherungen berichten von bis zu 40% Reduktion ägyptischer Schadenskosten nach dem Onboarding mit Medical Kontroll.">
+                  Partner insurance companies report up to 40% reduction in Egypt-related claim costs after onboarding with Medical Kontroll.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon teal">📄</div>
+              <div class="benefit-text">
+                <h4 data-en="Compliance-Ready Documentation" data-de="Compliance-fähige Dokumentation">Compliance-Ready Documentation</h4>
+                <p data-en="Receive bilingual (German/English + Arabic) certified reports that meet EU insurance documentation standards." data-de="Erhalten Sie zweisprachige (Deutsch/Englisch + Arabisch) zertifizierte Berichte, die EU-Versicherungsstandards entsprechen.">
+                  Receive bilingual (German/English + Arabic) certified reports that meet EU insurance documentation standards.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="benefit-visual" style="background: linear-gradient(135deg, #064E3B 0%, #065F46 100%);">
+            <h3 data-en="Reduce Risk. Reduce Cost. Scale Confidently." data-de="Risiko senken. Kosten senken. Sicher skalieren.">Reduce Risk. Reduce Cost. Scale Confidently.</h3>
+            <p data-en="Integrate Medical Kontroll into your claims workflow and enjoy seamless, compliant Egypt coverage for all your policyholders." data-de="Integrieren Sie Medical Kontroll in Ihren Schadensprozess und profitieren Sie von nahtloser, konformer Ägypten-Abdeckung für alle Versicherten.">
+              Integrate Medical Kontroll into your claims workflow and enjoy seamless, compliant Egypt coverage for all your policyholders.
+            </p>
+            <div class="benefit-stat-row">
+              <div class="benefit-stat">
+                <span class="num" style="color: #6EE7B7;">40%</span>
+                <span class="lbl" data-en="Lower Claim Costs" data-de="Niedrigere Schadenskosten">Lower Claim Costs</span>
+              </div>
+              <div class="benefit-stat">
+                <span class="num" style="color: #6EE7B7;">0</span>
+                <span class="lbl" data-en="Invoice Fraud Incidents" data-de="Rechnungsbetrugsvorfälle">Invoice Fraud Incidents</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospitals Tab -->
+      <div class="tab-content" id="tab-hospitals">
+        <div class="benefits-grid fade-in">
+          <div class="benefit-cards-col">
+            <div class="benefit-card">
+              <div class="benefit-icon" style="background: rgba(168,85,247,.08);">🏥</div>
+              <div class="benefit-text">
+                <h4 data-en="Faster Payment Cycles" data-de="Schnellere Zahlungszyklen">Faster Payment Cycles</h4>
+                <p data-en="Medical Kontroll expedites insurer payment approvals. Verified hospitals receive faster reimbursements than unverified competitors." data-de="Medical Kontroll beschleunigt Genehmigungen. Verifizierte Krankenhäuser erhalten schneller Erstattungen als ungeprüfte Wettbewerber.">
+                  Medical Kontroll expedites insurer payment approvals. Verified hospitals receive faster reimbursements than unverified competitors.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon" style="background: rgba(168,85,247,.08);">🏆</div>
+              <div class="benefit-text">
+                <h4 data-en="Certified Partner Status" data-de="Zertifizierter Partnerstatus">Certified Partner Status</h4>
+                <p data-en="Display the Medical Kontroll Certified badge, gaining trust from European tourists who actively look for verified facilities." data-de="Zeigen Sie das Medical Kontroll-Zertifizierungsabzeichen und gewinnen Sie das Vertrauen europäischer Touristen.">
+                  Display the Medical Kontroll Certified badge, gaining trust from European tourists who actively look for verified facilities.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon" style="background: rgba(168,85,247,.08);">🤝</div>
+              <div class="benefit-text">
+                <h4 data-en="Dispute Mediation" data-de="Streitmediation">Dispute Mediation</h4>
+                <p data-en="In cases of disagreement, Medical Kontroll mediates fairly — protecting hospitals from unjust rejections and tourists from bad-faith billing." data-de="Bei Streitigkeiten vermittelt Medical Kontroll fair – schützt Krankenhäuser vor ungerechten Ablehnungen und Touristen vor unredlicher Abrechnung.">
+                  In cases of disagreement, Medical Kontroll mediates fairly — protecting hospitals from unjust rejections and tourists from bad-faith billing.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="benefit-visual" style="background: linear-gradient(135deg, #3B0764 0%, #4C1D95 100%);">
+            <h3 data-en="Become a Trusted International Hospital" data-de="Werden Sie ein vertrauenswürdiges internationales Krankenhaus">Become a Trusted International Hospital</h3>
+            <p data-en="Join the Medical Kontroll Hospital Network and gain access to a growing base of European medical tourists who seek quality, verified care." data-de="Treten Sie dem Medical Kontroll-Krankenhausnetzwerk bei und gewinnen Sie Zugang zu einer wachsenden Basis europäischer Medizintouristen.">
+              Join the Medical Kontroll Hospital Network and gain access to a growing base of European medical tourists who seek quality, verified care.
+            </p>
+            <div class="benefit-stat-row">
+              <div class="benefit-stat">
+                <span class="num" style="color: #C4B5FD;">2× </span>
+                <span class="lbl" data-en="More European Patients" data-de="Mehr europäische Patienten">More European Patients</span>
+              </div>
+              <div class="benefit-stat">
+                <span class="num" style="color: #C4B5FD;">100%</span>
+                <span class="lbl" data-en="Payment Reliability" data-de="Zahlungssicherheit">Payment Reliability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== TRUST & SECURITY =================== -->
+  <section id="trust" class="section">
+    <div class="container">
+      <div class="section-header center fade-in">
+        <div class="badge teal" data-en="Trust & Compliance" data-de="Vertrauen & Compliance">Trust & Compliance</div>
+        <h2 class="display-lg" data-en="Built on Transparency. Backed by Security." data-de="Auf Transparenz gebaut. Von Sicherheit gestützt.">Built on Transparency. Backed by Security.</h2>
+        <p class="body-lg" style="margin-top:16px;" data-en="Every interaction on Medical Kontroll is documented, encrypted, and auditable. We operate to the highest international compliance standards." data-de="Jede Interaktion auf Medical Kontroll wird dokumentiert, verschlüsselt und ist prüfbar. Wir operieren nach den höchsten internationalen Compliance-Standards.">
+          Every interaction on Medical Kontroll is documented, encrypted, and auditable. We operate to the highest international compliance standards.
+        </p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card fade-in delay-1">
+          <div class="trust-icon">🔐</div>
+          <h3 data-en="End-to-End Encryption" data-de="Ende-zu-Ende-Verschlüsselung">End-to-End Encryption</h3>
+          <p data-en="All medical records, invoices, and personal data are encrypted in transit and at rest using AES-256 standards." data-de="Alle Krankenakten, Rechnungen und persönliche Daten werden mit AES-256 verschlüsselt – sowohl übertragen als auch gespeichert.">
+            All medical records, invoices, and personal data are encrypted in transit and at rest using AES-256 standards.
+          </p>
+        </div>
+        <div class="trust-card fade-in delay-2">
+          <div class="trust-icon">⚖️</div>
+          <h3 data-en="Neutral Arbitration" data-de="Neutrale Schlichtung">Neutral Arbitration</h3>
+          <p data-en="Medical Kontroll operates as an independent, conflict-free mediator with no financial stake in hospital or insurer outcomes." data-de="Medical Kontroll agiert als unabhängiger, interessenfreier Vermittler ohne finanziellen Anteil an Krankenhaus- oder Versicherungsergebnissen.">
+            Medical Kontroll operates as an independent, conflict-free mediator with no financial stake in hospital or insurer outcomes.
+          </p>
+        </div>
+        <div class="trust-card fade-in delay-3">
+          <div class="trust-icon">📋</div>
+          <h3 data-en="GDPR Compliant" data-de="DSGVO-konform">GDPR Compliant</h3>
+          <p data-en="We fully comply with EU GDPR regulations for the handling of personal and health-related data for European citizens." data-de="Wir entsprechen vollständig der EU-DSGVO bei der Verarbeitung persönlicher und gesundheitsbezogener Daten europäischer Bürger.">
+            We fully comply with EU GDPR regulations for the handling of personal and health-related data for European citizens.
+          </p>
+        </div>
+        <div class="trust-card fade-in delay-1">
+          <div class="trust-icon">🏛️</div>
+          <h3 data-en="Regulatory Compliance" data-de="Regulatorische Konformität">Regulatory Compliance</h3>
+          <p data-en="Licensed under Egyptian Ministry of Health regulations and compliant with EU cross-border healthcare directives." data-de="Lizenziert nach dem ägyptischen Gesundheitsministerium und konform mit EU-Richtlinien zur grenzüberschreitenden Gesundheitsversorgung.">
+            Licensed under Egyptian Ministry of Health regulations and compliant with EU cross-border healthcare directives.
+          </p>
+        </div>
+        <div class="trust-card fade-in delay-2">
+          <div class="trust-icon">🧾</div>
+          <h3 data-en="Full Audit Trail" data-de="Vollständiger Prüfpfad">Full Audit Trail</h3>
+          <p data-en="Every invoice, decision, and communication is logged with timestamps and digital signatures for complete accountability." data-de="Jede Rechnung, Entscheidung und Kommunikation wird mit Zeitstempel und digitaler Signatur protokolliert.">
+            Every invoice, decision, and communication is logged with timestamps and digital signatures for complete accountability.
+          </p>
+        </div>
+        <div class="trust-card fade-in delay-3">
+          <div class="trust-icon">🌍</div>
+          <h3 data-en="Local Expertise, Global Standards" data-de="Lokales Wissen, globale Standards">Local Expertise, Global Standards</h3>
+          <p data-en="Our team includes Egyptian medical billing professionals and German insurance compliance experts working in unison." data-de="Unser Team vereint ägyptische Abrechnungsexperten und deutsche Versicherungs-Compliance-Spezialisten.">
+            Our team includes Egyptian medical billing professionals and German insurance compliance experts working in unison.
+          </p>
+        </div>
+      </div>
+
+      <div class="trust-badges fade-in">
+        <div class="trust-badge-item"><span class="ico">🇩🇪</span> <span data-en="DACH Insurance Partner" data-de="DACH-Versicherungspartner">DACH Insurance Partner</span></div>
+        <div class="trust-badge-item"><span class="ico">🔒</span> <span>GDPR / DSGVO</span></div>
+        <div class="trust-badge-item"><span class="ico">🏥</span> <span data-en="Ministry of Health Licensed" data-de="Gesundheitsministerium lizenziert">Ministry of Health Licensed</span></div>
+        <div class="trust-badge-item"><span class="ico">🛡️</span> <span>ISO 27001</span></div>
+        <div class="trust-badge-item"><span class="ico">⚖️</span> <span data-en="EU Directive Compliant" data-de="EU-Richtlinie konform">EU Directive Compliant</span></div>
+        <div class="trust-badge-item"><span class="ico">🌐</span> <span data-en="Arabic · German · English" data-de="Arabisch · Deutsch · Englisch">Arabic · German · English</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== ABOUT =================== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-left fade-in">
+          <div class="badge" style="background: rgba(255,255,255,.1); color: rgba(255,255,255,.8);" data-en="About Medical Kontroll" data-de="Über Medical Kontroll">About Medical Kontroll</div>
+          <h2 class="display-lg" data-en="Where Egypt Meets European Healthcare Standards" data-de="Wo Ägypten auf europäische Gesundheitsstandards trifft">Where Egypt Meets European Healthcare Standards</h2>
+          <p data-en="Medical Kontroll was founded by a team of Egyptian healthcare professionals and European insurance compliance specialists who witnessed firsthand the chaos, fraud, and unfairness in cross-border medical billing." data-de="Medical Kontroll wurde von einem Team ägyptischer Gesundheitsfachleute und europäischer Versicherungs-Compliance-Spezialisten gegründet, die den Chaos, Betrug und Ungerechtigkeit bei grenzüberschreitenden Abrechnungen aus erster Hand erlebt haben.">
+            Medical Kontroll was founded by a team of Egyptian healthcare professionals and European insurance compliance specialists who witnessed firsthand the chaos, fraud, and unfairness in cross-border medical billing.
+          </p>
+          <p data-en="Our mission is simple: make every healthcare interaction between Egyptian hospitals and European insurers transparent, fair, and efficient. We serve as the professional, neutral bridge that everyone needed but no one built — until now." data-de="Unsere Mission ist einfach: Jede Interaktion zwischen ägyptischen Krankenhäusern und europäischen Versicherern transparent, fair und effizient zu gestalten. Wir sind die professionelle, neutrale Brücke, die alle brauchten, aber niemand gebaut hatte – bis jetzt.">
+            Our mission is simple: make every healthcare interaction between Egyptian hospitals and European insurers transparent, fair, and efficient. We serve as the professional, neutral bridge that everyone needed but no one built — until now.
+          </p>
+          <a href="#contact" class="btn btn-teal" style="margin-top: 8px;" data-en="Partner with Us →" data-de="Partnerschaft anfragen →">Partner with Us →</a>
+        </div>
+        <div class="about-values fade-in delay-2">
+          <div class="value-item">
+            <div class="value-icon">🎯</div>
+            <span data-en="Mission: Eliminate billing fraud in cross-border healthcare" data-de="Mission: Abrechnungsbetrug in der grenzüberschreitenden Gesundheitsversorgung beseitigen">Mission: Eliminate billing fraud in cross-border healthcare</span>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">👁️</div>
+            <span data-en="Vision: A world where traveling doesn't mean healthcare roulette" data-de="Vision: Eine Welt, in der Reisen kein Gesundheitsroulette bedeutet">Vision: A world where traveling doesn't mean healthcare roulette</span>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <span data-en="Integrity: We serve no hospital or insurer — we serve the truth" data-de="Integrität: Wir dienen keinem Krankenhaus oder Versicherer – wir dienen der Wahrheit">Integrity: We serve no hospital or insurer — we serve the truth</span>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌍</div>
+            <span data-en="Expertise: Cairo-based team, Germany-trained compliance officers" data-de="Expertise: In Kairo ansässiges Team, in Deutschland ausgebildete Compliance-Beauftrage">Expertise: Cairo-based team, Germany-trained compliance officers</span>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">⚡</div>
+            <span data-en="Speed: 72-hour turnaround on all standard verifications" data-de="Schnelligkeit: 72-Stunden-Bearbeitung bei allen Standardprüfungen">Speed: 72-hour turnaround on all standard verifications</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CONTACT =================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info fade-in">
+          <div class="badge" data-en="Get in Touch" data-de="Kontakt aufnehmen">Get in Touch</div>
+          <h2 class="display-md" data-en="Ready to Make Healthcare Abroad Worry-Free?" data-de="Bereit, Gesundheitsversorgung im Ausland sorgenfrei zu machen?">Ready to Make Healthcare Abroad Worry-Free?</h2>
+          <p style="margin-top: 16px;" data-en="Whether you're a tourist planning a trip, an insurance company exploring partnership, or a hospital seeking certification — we'd love to talk." data-de="Ob Reisender mit Reiseplänen, Versicherungsunternehmen auf der Suche nach einer Partnerschaft oder Krankenhaus, das eine Zertifizierung anstrebt – wir sprechen gerne mit Ihnen.">
+            Whether you're a tourist planning a trip, an insurance company exploring partnership, or a hospital seeking certification — we'd love to talk.
+          </p>
+          <div class="contact-items" style="margin-top: 40px;">
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <strong data-en="Email" data-de="E-Mail">Email</strong>
+                <span>Medicalkontroll@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text">
+                <strong data-en="Phone / WhatsApp" data-de="Telefon / WhatsApp">Phone / WhatsApp</strong>
+                <span>+20 (0) 100 000 0000</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <strong data-en="Headquarters" data-de="Hauptsitz">Headquarters</strong>
+                <span data-en="Cairo, Egypt | Munich, Germany (Liaison Office)" data-de="Kairo, Ägypten | München, Deutschland (Verbindungsbüro)">Cairo, Egypt | Munich, Germany (Liaison Office)</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕒</div>
+              <div class="contact-item-text">
+                <strong data-en="Response Time" data-de="Reaktionszeit">Response Time</strong>
+                <span data-en="Within 4 business hours" data-de="Innerhalb von 4 Geschäftsstunden">Within 4 business hours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form fade-in delay-2">
+          <div id="formWrapper">
+            <h3 style="font-family:'Sora',sans-serif; font-size:1.2rem; margin-bottom:24px; color:var(--navy);"
+                data-en="Send Us a Message" data-de="Nachricht senden">Send Us a Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-en="First Name" data-de="Vorname">First Name</label>
+                <input type="text" id="fname" placeholder="Max" />
+              </div>
+              <div class="form-group">
+                <label data-en="Last Name" data-de="Nachname">Last Name</label>
+                <input type="text" id="lname" placeholder="Schneider" />
+              </div>
+              <div class="form-group">
+                <label data-en="Phone Number" data-de="Telefonnummer">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+20 100 000 0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-en="Email Address" data-de="E-Mail-Adresse">Email Address</label>
+              <input type="email" id="email" placeholder="max.schneider@email.de" />
+            </div>
+            <div class="form-group">
+              <label data-en="I am a..." data-de="Ich bin...">I am a...</label>
+              <select id="role">
+                <option value="" data-en="Select your role" data-de="Rolle auswählen">Select your role</option>
+                <option value="tourist" data-en="Tourist / Traveler" data-de="Tourist / Reisender">Tourist / Traveler</option>
+                <option value="insurer" data-en="Insurance Company" data-de="Versicherungsunternehmen">Insurance Company</option>
+                <option value="hospital" data-en="Hospital / Clinic" data-de="Krankenhaus / Klinik">Hospital / Clinic</option>
+                <option value="other" data-en="Other" data-de="Sonstiges">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-en="Message" data-de="Nachricht">Message</label>
+              <textarea id="message" placeholder="Tell us how we can help you..."></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()">
+              <span data-en="🚀 Send Message" data-de="🚀 Nachricht senden">🚀 Send Message</span>
+            </button>
+            <p class="form-note" data-en="🔒 Your data is encrypted and never shared with third parties." data-de="🔒 Ihre Daten werden verschlüsselt und niemals an Dritte weitergegeben.">🔒 Your data is encrypted and never shared with third parties.</p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div style="font-size:3rem; margin-bottom:16px;">✅</div>
+            <h3 data-en="Message Sent!" data-de="Nachricht gesendet!">Message Sent!</h3>
+            <p data-en="Thank you for reaching out. Our team will respond within 4 business hours." data-de="Vielen Dank für Ihre Nachricht. Unser Team antwortet innerhalb von 4 Geschäftsstunden.">
+              Thank you for reaching out. Our team will respond within 4 business hours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo" style="color:var(--white); display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:700; font-size:1.2rem; margin-bottom:16px;">
+            <div class="logo-icon">🛡️</div>
+            Medical Kontroll
+          </div>
+          <p data-en="Transparent health insurance mediation between tourists, Egyptian hospitals, and European insurance companies. Fair billing, verified claims, complete peace of mind." data-de="Transparente Krankenversicherungs-Mediation zwischen Touristen, ägyptischen Krankenhäusern und europäischen Versicherern. Faire Abrechnung, geprüfte Ansprüche, vollständige Sicherheit.">
+            Transparent health insurance mediation between tourists, Egyptian hospitals, and European insurance companies. Fair billing, verified claims, complete peace of mind.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Services" data-de="Leistungen">Services</h4>
+          <a href="#how-it-works" data-en="How It Works" data-de="Wie es funktioniert">How It Works</a>
+          <a href="#benefits" data-en="For Tourists" data-de="Für Touristen">For Tourists</a>
+          <a href="#benefits" data-en="For Insurers" data-de="Für Versicherungen">For Insurers</a>
+          <a href="#benefits" data-en="For Hospitals" data-de="Für Krankenhäuser">For Hospitals</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Company" data-de="Unternehmen">Company</h4>
+          <a href="#about" data-en="About Us" data-de="Über uns">About Us</a>
+          <a href="#trust" data-en="Trust & Security" data-de="Vertrauen & Sicherheit">Trust & Security</a>
+          <a href="#contact" data-en="Contact" data-de="Kontakt">Contact</a>
+          <a href="#" data-en="Careers" data-de="Karriere">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Legal" data-de="Rechtliches">Legal</h4>
+          <a href="#" data-en="Privacy Policy" data-de="Datenschutzerklärung">Privacy Policy</a>
+          <a href="#" data-en="Terms of Service" data-de="Nutzungsbedingungen">Terms of Service</a>
+          <a href="#" data-en="Cookie Policy" data-de="Cookie-Richtlinie">Cookie Policy</a>
+          <a href="#" data-en="Imprint" data-de="Impressum">Imprint</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-en="© 2025 Medical Kontroll Egypt. All rights reserved." data-de="© 2025 Medical Kontroll Egypt. Alle Rechte vorbehalten.">© 2025 Medical Kontroll Egypt. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#" data-en="Privacy" data-de="Datenschutz">Privacy</a>
+          <a href="#" data-en="Terms" data-de="AGB">Terms</a>
+          <a href="#" data-en="Imprint" data-de="Impressum">Imprint</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================== JAVASCRIPT =================== -->
+  <script>
+    /* ---- LANGUAGE SYSTEM ---- */
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+
+      // Update all [data-en] / [data-de] elements
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+        } else if (el.tagName === 'OPTION') {
+          el.text = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+        } else {
+          el.textContent = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+        }
+      });
+
+      // Update lang buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+
+      // Update html lang
+      document.documentElement.lang = lang === 'de' ? 'de' : 'en';
+    }
+
+    /* ---- NAVBAR SCROLL ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ---- MOBILE MENU ---- */
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    /* ---- TAB SWITCHING ---- */
+    function switchTab(name) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    /* ---- SCROLL ANIMATIONS ---- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    /* ---- FORM SUBMIT ---- */
+    function submitForm() {
+
+      const fname = document.getElementById('fname').value;
+      const lname = document.getElementById('lname').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const role = document.getElementById('role').value;
+      const message = document.getElementById('message').value;
+
+      if (!fname || !email) {
+        alert(currentLang === 'de' ? 'Bitte füllen Sie Vor- und Nachname sowie E-Mail aus.' : 'Please fill in your name and email.');
+        return;
+      }
+
+      // Compose the message with intro and phone
+      const fullMessage =
+        `Hello, I am contacting you from the Medical Kontroll website.\n` +
+        `Here are my details:\n` +
+        `Name: ${fname} ${lname}\n` +
+        `Phone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Role: ${role}\n` +
+        `Message: ${message}`;
+
+      // WhatsApp link
+      const waNumber = '201009515837';
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(fullMessage)}`;
+      window.open(waUrl, '_blank');
+
+      // Email link
+      const mailto = `mailto:Medicalkontroll@gmail.com?subject=Website%20Contact%20Form&body=${encodeURIComponent(fullMessage)}`;
+      window.open(mailto, '_blank');
+
+      document.getElementById('formWrapper').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+      // Re-apply language to success message
+      setTimeout(() => setLang(currentLang), 50);
+    }
+
+    /* ---- SMOOTH SCROLL for anchor links ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+          document.getElementById('mobileMenu').classList.remove('open');
+        }
+      });
+    });
+
+    /* ---- HERO LABEL initial animation ---- */
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.fade-in').forEach(el => {
+        // trigger for elements already in view
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
